@@ -19,7 +19,8 @@ Patch1:		%{name}-cmake.patch
 Patch2:		%{name}-lodepng.patch
 Patch3:		%{name}-qt5.patch
 Patch4:		%{name}-musashi.patch
-URL:		http://yabause.org/
+Patch5:		%{name}-gtkglext.patch
+URL:		https://yabause.org/
 BuildRequires:	OpenAL-devel
 BuildRequires:	OpenGL-devel
 BuildRequires:	OpenGL-GLX-devel
@@ -108,11 +109,14 @@ Dane dla Yabause - emulatora Segi Saturn.
 %patch -P2 -p1
 %patch -P3 -p1
 %patch -P4 -p1
+%patch -P5 -p1
 
 %build
 install -d build
 cd build
+# TODO: -DYAB_WANT_Q68=ON (doesn't build as of 0.9.15)
 %cmake .. \
+	-DBUILD_SHARED_LIBS=OFF \
 	-DCMAKE_ASM-ATT_COMPILER=as \
 	-DYAB_MULTIBUILD=ON \
 	-DYAB_NETWORK=ON \

@@ -20,6 +20,7 @@ Patch2:		%{name}-lodepng.patch
 Patch3:		%{name}-qt5.patch
 Patch4:		%{name}-musashi.patch
 Patch5:		%{name}-gtkglext.patch
+Patch6:		%{name}-x86.patch
 URL:		https://yabause.org/
 BuildRequires:	OpenAL-devel
 BuildRequires:	OpenGL-devel
@@ -110,6 +111,7 @@ Dane dla Yabause - emulatora Segi Saturn.
 %patch -P3 -p1
 %patch -P4 -p1
 %patch -P5 -p1
+%patch -P6 -p1
 
 %build
 install -d build

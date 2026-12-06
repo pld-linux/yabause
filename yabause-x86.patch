@@ -1,0 +1,11 @@
+--- yabause-0.9.15/src/sh2_dynarec/assem_x86.c.orig	2016-08-19 17:31:13.000000000 +0200
++++ yabause-0.9.15/src/sh2_dynarec/assem_x86.c	2026-12-06 19:11:05.838492071 +0100
+@@ -80,6 +80,8 @@ u32 const_one=1;
+ 
+ /* Linker */
+ 
++void add_to_linker(int addr, int target, int ext);
++
+ void set_jump_target(pointer addr,pointer target)
+ {
+   u8 *ptr=(u8 *)addr;
